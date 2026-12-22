@@ -1,0 +1,12 @@
+{
+  "name": "pausemenu.css",
+  "version": "0.1.0",
+  "description": "Five page themes in the spirit of game menus. One CSS file, no JavaScript.",
+  "license": "MIT",
+  "homepage": "https://jeffyqwang.github.io/pausemenu.css/",
+  "repository": "github:jeffyqwang/pausemenu.css",
+  "keywords": ["css", "css-framework", "themes", "game-ui", "hud", "retro", "dark-theme"],
+  "style": "pausemenu.css",
+  "files": ["pausemenu.css"],
+  "scripts": { "test": "node tests/check.mjs" }
+}

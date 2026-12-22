@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pausemenu.css: five page themes in the spirit of game menus</title>
+<meta name="description" content="One HTML page, five looks. A single CSS file with themes in the spirit of video game menus. No JavaScript, no build step.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 3h22l-4 26H2z' fill='%231f5fe6'/%3E%3Cpath d='M12 9h3l-2 14h-3zM19 9h3l-2 14h-3z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@400;600&family=Exo+2:wght@400;500;600&family=Noto+Serif:wght@400;600&family=Rajdhani:ital,wght@0,600;0,700&display=swap">
+<link rel="stylesheet" href="pausemenu.css">
+<style>
+  /* Demo only: fade the page while the theme changes */
+  .pm-page { transition: opacity 200ms ease-out; }
+  .is-switching .pm-page { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) { .pm-page { transition: none; } }
+</style>
+</head>
+<body class="pm" data-theme="midnight">
+<div class="pm-page">
+
+  <header class="pm-bar">
+    <a class="pm-brand" href="#top" aria-label="pausemenu.css"><span>PAUSE</span><span>MENU</span><span>.CSS</span></a>
+    <nav class="pm-nav" aria-label="Main">
+      <a href="#top" aria-current="page">Demo</a>
+      <a href="#use">Use it</a>
+      <a href="https://github.com/jeffyqwang/pausemenu.css">GitHub</a>
+    </nav>
+    <div class="pm-switch" role="group" aria-label="Theme">
+      <button type="button" data-set="midnight" aria-pressed="true">Midnight</button>
+      <button type="button" data-set="heist" aria-pressed="false">Heist</button>
+      <button type="button" data-set="channel" aria-pressed="false">Channel</button>
+      <button type="button" data-set="hud" aria-pressed="false">HUD</button>
+      <button type="button" data-set="gilded" aria-pressed="false">Gilded</button>
+    </div>
+  </header>
+
+  <main class="pm-stack" style="gap: inherit" id="top">
+    <section class="pm-hero">
+      <div class="pm-readout"><b id="date">12/22</b><span class="pm-tag" id="day">Tuesday</span><span class="pm-tag pm-primary" id="part">Evening</span></div>
+      <div class="pm-headline">
+        <h1><span>Same page.</span> <span>Pick another skin.</span></h1>
+        <p>One HTML file, one stylesheet, five looks in the spirit of video game menus. Switch the theme above, or press <kbd>1</kbd> to <kbd>5</kbd>.</p>
+        <div class="pm-row"><a class="pm-btn pm-primary" href="#use">Use it</a><button class="pm-btn" type="button" id="next">Next theme</button></div>
+      </div>
+    </section>
+
+    <h2 class="pm-title">Design notes</h2>
+    <div class="pm-split">
+      <ol class="pm-list">
+        <li><a href="https://github.com/jeffyqwang/pausemenu.css/blob/main/docs/design-notes.md#why-slanted-blocks-feel-fast"><small>Shape</small><strong>Why slanted blocks feel fast</strong><time datetime="2026-12-22">2026-12-22</time></a></li>
+        <li><a href="https://github.com/jeffyqwang/pausemenu.css/blob/main/docs/design-notes.md#one-hue-is-enough-for-a-whole-page"><small>Colour</small><strong>One hue is enough for a whole page</strong><time datetime="2026-12-22">2026-12-22</time></a></li>
+        <li><a href="https://github.com/jeffyqwang/pausemenu.css/blob/main/docs/design-notes.md#let-the-number-be-bigger-than-the-title"><small>Type</small><strong>Let the number be bigger than the title</strong><time datetime="2026-12-22">2026-12-22</time></a></li>
+        <li><a href="https://github.com/jeffyqwang/pausemenu.css/blob/main/docs/design-notes.md#tilt-the-box-never-the-paragraph"><small>Layout</small><strong>Tilt the box, never the paragraph</strong><time datetime="2026-12-22">2026-12-22</time></a></li>
+      </ol>
+      <aside class="pm-stack" style="gap: 2.5rem">
+        <section class="pm-panel">
+          <h3>Status</h3>
+          <label class="pm-gauge">Focus <span>82</span><progress max="100" value="82"></progress></label>
+          <label class="pm-gauge">Coffee <span>35</span><progress max="100" value="35"></progress></label>
+        </section>
+        <section class="pm-panel">
+          <h3>Tags</h3>
+          <div class="pm-row" style="gap: .6rem"><span class="pm-tag pm-primary">Shape 1</span><span class="pm-tag">Colour 1</span><span class="pm-tag">Type 1</span><span class="pm-tag">Layout 1</span></div>
+        </section>
+      </aside>
+    </div>
+
+    <h2 class="pm-title" id="use">Use it</h2>
+    <div class="pm-split">
+      <article class="pm-prose">
+        <p>Link the stylesheet, put <code>class="pm"</code> on the body and choose a theme. Every component on this page is plain HTML with a class, and <strong>the markup is identical in all five themes</strong>.</p>
+        <pre tabindex="0"><code>&lt;link rel="stylesheet" href="pausemenu.css"&gt;
+
+&lt;body class="pm" data-theme="heist"&gt;
+  &lt;a class="pm-btn pm-primary" href="/start"&gt;Start&lt;/a&gt;
+&lt;/body&gt;</code></pre>
+        <blockquote>Decoration may be loud. Text that people have to read stays level, plain and at least 4.5:1 against its background.</blockquote>
+        <h3>Themes</h3>
+        <table>
+          <thead><tr><th>Theme</th><th>Good for</th></tr></thead>
+          <tbody>
+            <tr><td>midnight</td><td>Blogs, personal sites</td></tr>
+            <tr><td>heist</td><td>Events, portfolios, short copy</td></tr>
+            <tr><td>channel</td><td>Hobby pages, playful tools</td></tr>
+            <tr><td>hud</td><td>Dashboards, documentation</td></tr>
+            <tr><td>gilded</td><td>Essays, book notes</td></tr>
+          </tbody>
+        </table>
+      </article>
+      <form class="pm-panel" onsubmit="return false">
+        <h3>Options</h3>
+        <label class="pm-field">Player name <input type="text" placeholder="Type a name" autocomplete="off"></label>
+        <label class="pm-field">Difficulty <select><option>Story</option><option selected>Normal</option><option>Hard</option></select></label>
+        <label class="pm-check"><input type="checkbox" checked> Subtitles</label>
+        <label class="pm-check"><input type="checkbox"> Vibration</label>
+      </form>
+    </div>
+  </main>
+
+  <footer class="pm-footer"><span>pausemenu.css, MIT License</span><span>Original CSS and shapes. No game assets.</span></footer>
+</div>
+
+<script>
+  const names = ['midnight', 'heist', 'channel', 'hud', 'gilded'];
+  const body = document.body;
+  function paint(name) {
+    body.dataset.theme = name;
+    document.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === name));
+  }
+  function show(name) {
+    if (name === body.dataset.theme) return;
+    try { history.replaceState(null, '', '?theme=' + name + location.hash); } catch { /* sandboxed previews refuse */ }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return paint(name);
+    body.classList.add('is-switching');
+    setTimeout(() => { paint(name); body.classList.remove('is-switching'); }, 200);
+  }
+  document.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', () => show(b.dataset.set)));
+  document.getElementById('next').addEventListener('click', () => show(names[(names.indexOf(body.dataset.theme) + 1) % 5]));
+  addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches('input, select, textarea')) return;
+    if (names[e.key - 1]) show(names[e.key - 1]);
+  });
+  const params = new URLSearchParams(location.search);
+  if (names.includes(params.get('theme'))) paint(params.get('theme'));
+  const now = params.has('still') ? new Date(2026, 11, 22, 20) : new Date();
+  document.getElementById('date').textContent = (now.getMonth() + 1) + '/' + now.getDate();
+  document.getElementById('day').textContent = now.toLocaleDateString('en', { weekday: 'long' });
+  document.getElementById('part').textContent = ['Night', 'Morning', 'Afternoon', 'Evening'][Math.floor(now.getHours() / 6)];
+</script>
+</body>
+</html>
