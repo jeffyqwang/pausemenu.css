@@ -1,4 +1,4 @@
-// Checks every theme in a local Chrome, at 1280 and 390 px, in English and Chinese. No dependencies.
+// Checks both demo pages and every theme in a local Chrome, at 1280 and 390 px, in English and Chinese. No dependencies.
 //   node tests/check.mjs           contrast, sideways overflow, clipped text; screenshots go to tests/out/
 //   node tests/check.mjs --break   plants mistakes: the check must fail
 //   CHROME=/path/to/chrome node tests/check.mjs
@@ -21,7 +21,10 @@ mkdirSync(out, { recursive: true });
 const broken = process.argv.includes('--break');
 const zh = [['Same page.', '同一个页面，'], ['Pick another skin.', '换一种皮肤'], ['>Design notes<', '>设计笔记<'], ['>Status<', '>状态<'], ['>Tags<', '>标签<'], ['>Options<', '>选项<'],
   ['Why slanted blocks feel fast', '为什么斜切的色块看起来快'], ['One hue is enough for a whole page', '一个色相就能撑起一整页'],
-  ['Let the number be bigger than the title', '让数字比标题还大'], ['Tilt the box, never the paragraph', '歪的是盒子，不是正文']];
+  ['Let the number be bigger than the title', '让数字比标题还大'], ['Tilt the box, never the paragraph', '歪的是盒子，不是正文'],
+  ['Pour-over coffee,', '手冲咖啡，'], ['step by step.', '一步一步来'], ['>First brew<', '>第一次冲<'], ['>Weekly<', '>每周冲<'], ['>Every day<', '>天天冲<'], ['>Fixing the taste<', '>味道不对怎么调<'],
+  ['Wet all the grounds and wait. They swell and bubble.', '把咖啡粉全部打湿，然后等一会儿，粉会鼓起来冒泡。'], ['>Water per pour<', '>每次的注水量<'], ['>Second<', '>第二次注水<'], ['>Sour, thin<', '>发酸，寡淡<'], ['>Grind coarser<', '>磨粗一点<'],
+  ['Watch the clock, not the kettle.', '看时间，别看水壶。'], ['>Balanced<', '>均衡<'], ['>Each later pour<', '>之后每次注水<']];
 
 // Runs inside the page
 function measure() {
@@ -45,7 +48,7 @@ function measure() {
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
     const el = walker.currentNode.parentElement, text = walker.currentNode.textContent.trim();
-    if (!text || el.closest('script, option')) continue;
+    if (!text || el.closest('script, option, svg')) continue;
     count++;
     const s = getComputedStyle(el), a = lum(over(parse(s.color), back(el))), b = lum(back(el));
     const ratio = (Math.max(a, b) + .05) / (Math.min(a, b) + .05), size = parseFloat(s.fontSize);
@@ -72,14 +75,14 @@ const run = args => new Promise(done => {
   p.on('exit', () => { rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); done(text); });
 });
 
-const source = readFileSync(join(root, 'index.html'), 'utf8');
+const sources = Object.fromEntries(['index', 'guide'].map(page => [page, readFileSync(join(root, page + '.html'), 'utf8')]));
 let failed = 0;
 const jobs = [];
-for (const theme of ['midnight', 'heist', 'channel', 'hud', 'gilded']) for (const [lang, width] of [['en', 1280], ['en', 390], ['zh', 1280], ['zh', 390]]) jobs.push([theme, lang, width]);
+for (const file of ['index', 'guide']) for (const theme of ['midnight', 'heist', 'channel', 'hud', 'gilded']) for (const [lang, width] of [['en', 1280], ['en', 390], ['zh', 1280], ['zh', 390]]) jobs.push([file, theme, lang, width]);
 
-async function one([theme, lang, width]) {
-  const name = `${theme}-${lang}-${width}`;
-  let html = source.replace('<head>', `<head><base href="${pathToFileURL(root)}/">`).replace('data-theme="midnight"', `data-theme="${theme}"`)
+async function one([source, theme, lang, width]) {
+  const name = `${source === 'index' ? '' : source + '-'}${theme}-${lang}-${width}`;
+  let html = sources[source].replace('<head>', `<head><base href="${pathToFileURL(root)}/">`).replace('data-theme="midnight"', `data-theme="${theme}"`)
     .replace(/<html lang="en">/, `<html lang="${lang === 'zh' ? 'zh-CN' : 'en'}">`)
     .replace('new URLSearchParams(location.search)', `new URLSearchParams('still&theme=${theme}')`);
   if (lang === 'zh') for (const [a, b] of zh) html = html.replaceAll(a, b);

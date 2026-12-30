@@ -39,6 +39,8 @@ How the five themes were made, and why they work. The short version: **a style i
 
 ## Things that went wrong
 
+- A four-box flow chart wrapped to two columns on a phone, and an arrow ended up pointing at the wrong box. The shared steps now stack in full rows, and only the branches stay side by side.
+- A picture was numbered 1 to 4 while its key said I to IV. Decoration must not change what a label says.
 - A decorative stripe crossed a white headline and swallowed it. Decoration now stays clear of text, or the text gets its own box.
 - Grey text on a tinted dark page looks dirty. Secondary text here always carries some of the page's hue.
 - `repeat(auto-fit, minmax(300px, 1fr))` gave three cards and one orphan. Raise the minimum until the row breaks where you want it.

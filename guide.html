@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An interactive guide made with pausemenu.css</title>
+<meta name="description" content="A long, interactive how-to page built with pausemenu.css: contents bar, timeline, flow chart, comparison bars, folded sections and a small calculator. Five themes, same HTML.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 3h22l-4 26H2z' fill='%231f5fe6'/%3E%3Cpath d='M12 9h3l-2 14h-3zM19 9h3l-2 14h-3z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@400;600&family=Exo+2:wght@300;400;500;600&family=Noto+Serif:wght@400;600&family=Rajdhani:ital,wght@0,600;0,700&display=swap">
+<link rel="stylesheet" href="pausemenu.css">
+</head>
+<body class="pm" data-theme="midnight">
+<div class="pm-page">
+
+  <header class="pm-bar">
+    <a class="pm-brand" href="index.html" aria-label="pausemenu.css"><span>PAUSE</span><span>MENU</span><span>.CSS</span></a>
+    <nav class="pm-nav" aria-label="Main">
+      <a href="index.html">Demo</a>
+      <a href="guide.html" aria-current="page">Guide</a>
+      <a href="https://github.com/jeffyqwang/pausemenu.css">GitHub</a>
+    </nav>
+    <div class="pm-switch" role="group" aria-label="Theme">
+      <button type="button" data-set="midnight" aria-pressed="true">Midnight</button>
+      <button type="button" data-set="heist" aria-pressed="false">Heist</button>
+      <button type="button" data-set="channel" aria-pressed="false">Channel</button>
+      <button type="button" data-set="hud" aria-pressed="false">HUD</button>
+      <button type="button" data-set="gilded" aria-pressed="false">Gilded</button>
+    </div>
+  </header>
+
+  <main class="pm-stack" style="gap: inherit">
+    <section class="pm-hero">
+      <div class="pm-readout"><b>3:00</b><span class="pm-tag">One cup</span><span class="pm-tag pm-primary">Pour-over</span></div>
+      <div class="pm-headline">
+        <h1><span>Pour-over coffee,</span> <span>step by step.</span></h1>
+        <p>A sample guide that uses every long-page component. How much do you know already? The extra sections open to match.</p>
+        <div class="pm-switch" role="group" aria-label="Experience">
+          <button type="button" data-know="1" aria-pressed="true">First brew</button>
+          <button type="button" data-know="2" aria-pressed="false">Weekly</button>
+          <button type="button" data-know="3" aria-pressed="false">Every day</button>
+        </div>
+      </div>
+    </section>
+
+    <nav class="pm-toc" aria-label="Contents"><a href="#gear">Gear</a><a href="#amounts">Amounts</a><a href="#pour">Pouring</a><a href="#fix">Fixing the taste</a><a href="#more">Going further</a></nav>
+
+    <h2 class="pm-title" id="gear">Gear</h2>
+    <div class="pm-split">
+      <figure>
+        <!-- Colours come from the theme, so the drawing changes with the page -->
+        <svg viewBox="0 0 640 330" role="img" aria-label="A kettle pours water into a paper filter in a cone, which drips into a jug on a scale">
+          <g fill="none" stroke="var(--pm-text)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M400 62h108l18 122H382zM424 62c4-22 56-22 60 0M526 84c52-6 58 78 8 84"/>
+            <path d="M386 150c-44 0-30-74-84-76"/>
+            <path d="M186 118h148l-52 78h-44zM172 118h176"/>
+            <path d="M212 204h96l18 84H194zM326 222c34 0 34 44 8 46"/>
+            <path d="M150 292h220v22H150z"/>
+          </g>
+          <path d="M204 128h112l-36 56h-40z" fill="var(--pm-block)"/>
+          <path d="M202 252h116l7 34H195z" fill="var(--pm-block)"/>
+          <path d="M300 76c-26 8-34 24-36 46" fill="none" stroke="var(--pm-accent)" stroke-width="5" stroke-linecap="round"/>
+          <path d="M260 206v40" stroke="var(--pm-accent)" stroke-width="4" stroke-dasharray="5 7"/>
+          <g fill="var(--pm-spark)"><circle cx="454" cy="124" r="19"/><circle cx="150" cy="150" r="19"/><circle cx="150" cy="246" r="19"/><circle cx="404" cy="303" r="19"/></g>
+          <g fill="var(--pm-bg)" font-size="24" font-weight="700" text-anchor="middle" font-family="system-ui, sans-serif" aria-hidden="true"><text x="454" y="133">1</text><text x="150" y="159">2</text><text x="150" y="255">3</text><text x="404" y="312">4</text></g>
+        </svg>
+        <figcaption>Drawn with the theme's own colours.</figcaption>
+      </figure>
+      <ol class="pm-legend">
+        <li><strong>Kettle.</strong> A thin spout makes a slow, steady stream.</li>
+        <li><strong>Cone and paper filter.</strong> Rinse the paper with hot water first.</li>
+        <li><strong>Jug.</strong> Or put the cone straight on a cup.</li>
+        <li><strong>Scale.</strong> Weight is easier to repeat than spoons.</li>
+      </ol>
+    </div>
+
+    <h2 class="pm-title" id="amounts">Amounts</h2>
+    <section class="pm-panel" aria-label="Calculator">
+      <h3>Work it out</h3>
+      <div class="pm-choices" role="group" aria-label="Cups">
+        <button type="button" data-water="240" aria-pressed="true"><strong>One cup</strong><small>240 g of water</small></button>
+        <button type="button" data-water="480" aria-pressed="false"><strong>Two cups</strong><small>480 g of water</small></button>
+        <button type="button" data-water="720" aria-pressed="false"><strong>Three cups</strong><small>720 g of water</small></button>
+      </div>
+      <div class="pm-choices" role="group" aria-label="Strength">
+        <button type="button" data-ratio="17" aria-pressed="false"><strong>Light</strong><small>1 to 17</small></button>
+        <button type="button" data-ratio="16" aria-pressed="true"><strong>Balanced</strong><small>1 to 16</small></button>
+        <button type="button" data-ratio="15" aria-pressed="false"><strong>Strong</strong><small>1 to 15</small></button>
+      </div>
+      <dl class="pm-stats" aria-live="polite">
+        <div><dt>Coffee</dt><dd id="coffee">15 g</dd></div>
+        <div><dt>First pour</dt><dd id="bloom">30 g</dd></div>
+        <div><dt>Each later pour</dt><dd id="rest">105 g</dd></div>
+      </dl>
+    </section>
+
+    <h2 class="pm-title" id="pour">Pouring</h2>
+    <ol class="pm-steps">
+      <li><h3>0:00</h3><p>Wet all the grounds and wait. They swell and bubble.</p></li>
+      <li><h3>0:45</h3><p>Pour half of the remaining water in slow circles.</p></li>
+      <li><h3>1:30</h3><p>Pour the rest. Stay off the paper.</p></li>
+      <li><h3>3:00</h3><p>The cone has run dry. Take it off and stir.</p></li>
+    </ol>
+    <div class="pm-grid">
+      <section class="pm-panel">
+        <h3>Water per pour</h3>
+        <dl class="pm-bars">
+          <div><dt>First</dt><dd style="--pm-value: 29">30 g</dd></div>
+          <div><dt>Second</dt><dd style="--pm-value: 100">105 g</dd></div>
+          <div><dt>Third</dt><dd style="--pm-value: 100">105 g</dd></div>
+        </dl>
+      </section>
+      <p class="pm-note"><strong>Watch the clock, not the kettle.</strong> If the water has gone through long before three minutes, the grind is too coarse. Change the grind before you change anything else.</p>
+    </div>
+
+    <h2 class="pm-title" id="fix">Fixing the taste</h2>
+    <div class="pm-flow">
+      <div class="pm-step"><strong>Brew</strong> Same amounts every time.</div>
+      <div class="pm-step"><strong>Taste</strong> Let it cool a little first.</div>
+      <div class="pm-fork">
+        <div class="pm-flow"><div class="pm-step"><strong>Sour, thin</strong> Too little came out.</div><div class="pm-step"><strong>Grind finer</strong> Slows the water down.</div></div>
+        <div class="pm-flow"><div class="pm-step"><strong>Bitter, dry</strong> Too much came out.</div><div class="pm-step"><strong>Grind coarser</strong> Lets it run faster.</div></div>
+      </div>
+    </div>
+
+    <h2 class="pm-title" id="more">Going further</h2>
+    <div class="pm-stack">
+      <details class="pm-fold" data-level="1" open><summary>Which water? <small>First brew</small></summary><div><p>Water that tastes good on its own, just off the boil. Darker roasts do better a little cooler.</p></div></details>
+      <details class="pm-fold" data-level="2"><summary>Other ways to brew <small>Weekly</small></summary><div>
+        <table class="pm-table">
+          <thead><tr><th>Method</th><th>Grind</th><th>Time</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Method">Pour-over</td><td data-label="Grind">Medium</td><td data-label="Time">3 minutes</td></tr>
+            <tr><td data-label="Method">French press</td><td data-label="Grind">Coarse</td><td data-label="Time">4 minutes</td></tr>
+            <tr><td data-label="Method">Espresso</td><td data-label="Grind">Very fine</td><td data-label="Time">30 seconds</td></tr>
+            <tr><td data-label="Method">Cold brew</td><td data-label="Grind">Coarse</td><td data-label="Time">12 hours or more</td></tr>
+          </tbody>
+        </table></div></details>
+      <details class="pm-fold" data-level="3"><summary>Keeping notes <small>Every day</small></summary><div><p>Write down the beans, the grind setting and the time. Change one thing per brew, or you will not know what helped.</p></div></details>
+    </div>
+  </main>
+
+  <footer class="pm-footer"><span>pausemenu.css, MIT License</span><span>Original CSS and shapes. No game assets.</span></footer>
+</div>
+
+<script>
+  const $ = selector => [...document.querySelectorAll(selector)];
+  const press = (selector, chosen) => $(selector).forEach(b => b.setAttribute('aria-pressed', b === chosen));
+
+  // Themes
+  const names = ['midnight', 'heist', 'channel', 'hud', 'gilded'];
+  function paint(name) {
+    document.body.dataset.theme = name;
+    press('[data-set]', $('[data-set]').find(b => b.dataset.set === name));
+    $('a[href^="index.html"]').forEach(a => a.href = 'index.html?theme=' + name);
+  }
+  $('[data-set]').forEach(b => b.addEventListener('click', () => {
+    paint(b.dataset.set);
+    try { history.replaceState(null, '', '?theme=' + b.dataset.set + location.hash); } catch { /* sandboxed previews refuse */ }
+  }));
+  const params = new URLSearchParams(location.search);
+  if (names.includes(params.get('theme'))) paint(params.get('theme'));
+
+  // Open every folded section up to the reader's level
+  $('[data-know]').forEach(b => b.addEventListener('click', () => {
+    press('[data-know]', b);
+    $('details[data-level]').forEach(d => d.open = d.dataset.level <= b.dataset.know);
+  }));
+  if (params.has('still')) $('details').forEach(d => d.open = true);
+
+  // Calculator: the first pour is twice the weight of the coffee
+  function work() {
+    const water = +$('[data-water][aria-pressed="true"]')[0].dataset.water;
+    const coffee = Math.round(water / $('[data-ratio][aria-pressed="true"]')[0].dataset.ratio);
+    document.getElementById('coffee').textContent = coffee + ' g';
+    document.getElementById('bloom').textContent = coffee * 2 + ' g';
+    document.getElementById('rest').textContent = Math.round((water - coffee * 2) / 2) + ' g';
+  }
+  for (const group of ['[data-water]', '[data-ratio]']) $(group).forEach(b => b.addEventListener('click', () => { press(group, b); work(); }));
+</script>
+</body>
+</html>

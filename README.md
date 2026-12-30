@@ -2,7 +2,7 @@
 
 **Five page themes in the spirit of game menus. Same HTML, one CSS file, no JavaScript.**
 
-[Live demo](https://jeffyqwang.github.io/pausemenu.css/) · [Design notes](docs/design-notes.md) · [简体中文](README.zh-CN.md)
+[Live demo](https://jeffyqwang.github.io/pausemenu.css/) · [Sample guide](https://jeffyqwang.github.io/pausemenu.css/guide.html) · [Design notes](docs/design-notes.md) · [简体中文](README.zh-CN.md)
 
 ![Demo: the same page switches between five themes: midnight, heist, channel, hud and gilded](docs/demo.gif)
 
@@ -12,7 +12,7 @@ Changing the theme does more than swap colours. Layout, list numbering, shapes a
 
 ## Use it
 
-Download [`pausemenu.css`](pausemenu.css) (about 8 KB gzipped) and link it:
+Download [`pausemenu.css`](pausemenu.css) (about 10 KB gzipped) and link it:
 
 ```html
 <link rel="stylesheet" href="pausemenu.css">
@@ -59,6 +59,27 @@ Fonts are not included. All of them are free on Google Fonts, and [`index.html`]
 
 [`index.html`](index.html) uses every one of them, so copy from there.
 
+### Long pages
+
+For guides, documentation and explainers. [`guide.html`](guide.html) is a complete example with a calculator.
+
+![The sample guide in two themes, heist and hud](docs/guide.png)
+
+| Class | What it is |
+|---|---|
+| `pm-toc` | Contents bar that stays at the top |
+| `pm-legend` | Numbered key for a picture |
+| `pm-steps` | Timeline: a row on wide screens, a column on narrow ones |
+| `pm-flow`, `pm-step`, `pm-fork` | Flow chart with branches. Arrows keep pointing at the right box on a phone |
+| `pm-bars` | Bars to compare numbers. Set `--pm-value` from 0 to 100 |
+| `pm-note` | The one thing a reader must not miss |
+| `pm-fold` | Folded section, a native `<details>` |
+| `pm-table` | Table that turns into small blocks on narrow screens. Put the column name in `data-label` on each cell |
+| `pm-stats`, `pm-choices` | Big live numbers, and cards to pick from, for calculators |
+| `pm-grid` | Equal columns |
+
+The stylesheet has no JavaScript. The calculator and the "how much do you know" switch are a few lines in `guide.html`. For drawings that change with the theme, use the tokens inside an inline SVG: `fill="var(--pm-block)"`.
+
 ## Make it yours
 
 Colours and fonts are custom properties:
@@ -77,7 +98,7 @@ Colours and fonts are custom properties:
 - Checked in Chrome at 1280 and 390 px. **Not checked in Firefox or Safari yet.** It relies on `:is()`, `:where()`, `isolation` and `clip-path`, which all current browsers support.
 - Give `<html>` a `lang`, so that Chinese and Japanese text gets the right glyphs.
 
-`node tests/check.mjs` checks contrast, sideways overflow and clipped text in all five themes with your local Chrome, and saves screenshots. It needs nothing else.
+`node tests/check.mjs` checks contrast, sideways overflow and clipped text on both pages and in all five themes with your local Chrome, and saves screenshots. It needs nothing else.
 
 ## Credits
 

@@ -2,7 +2,7 @@
 
 **五套有游戏菜单味道的网页主题。HTML 不变，一个 CSS 文件，不用 JavaScript。**
 
-[在线演示](https://jeffyqwang.github.io/pausemenu.css/) · [设计笔记](docs/design-notes.zh-CN.md) · [English](README.md)
+[在线演示](https://jeffyqwang.github.io/pausemenu.css/) · [示例教程页](https://jeffyqwang.github.io/pausemenu.css/guide.html) · [设计笔记](docs/design-notes.zh-CN.md) · [English](README.md)
 
 ![演示：同一个页面在 midnight、heist、channel、hud、gilded 五套主题之间切换](docs/demo.gif)
 
@@ -12,7 +12,7 @@
 
 ## 怎么用
 
-下载 [`pausemenu.css`](pausemenu.css)（压缩后约 8 KB），引入就行：
+下载 [`pausemenu.css`](pausemenu.css)（压缩后约 10 KB），引入就行：
 
 ```html
 <link rel="stylesheet" href="pausemenu.css">
@@ -59,6 +59,27 @@
 
 每一个都在 [`index.html`](index.html) 里用到了，照着抄就行。
 
+### 长页面
+
+做教程、文档、讲解页用。[`guide.html`](guide.html) 是一个完整例子，带计算器。
+
+![示例教程页的两套主题：heist 和 hud](docs/guide.png)
+
+| 类名 | 是什么 |
+|---|---|
+| `pm-toc` | 停在顶部的目录条 |
+| `pm-legend` | 图片的编号说明 |
+| `pm-steps` | 时间线，宽屏横排，窄屏竖排 |
+| `pm-flow`、`pm-step`、`pm-fork` | 能分叉的流程图，手机上箭头也不会指错 |
+| `pm-bars` | 比较数值的长条，用 `--pm-value` 设 0 到 100 |
+| `pm-note` | 读者不能错过的那一条 |
+| `pm-fold` | 折叠段落，就是原生的 `<details>` |
+| `pm-table` | 窄屏时每行变成一小块的表格，列名写在每格的 `data-label` 里 |
+| `pm-stats`、`pm-choices` | 实时大数字、可以点选的卡片，做计算器用 |
+| `pm-grid` | 等宽分栏 |
+
+样式表本身不带 JavaScript。计算器和「你了解多少」的切换，是 `guide.html` 里的几行脚本。想让插图跟着主题变色，就在内联 SVG 里直接用变量：`fill="var(--pm-block)"`。
+
 ## 改成自己的
 
 颜色和字体都是 CSS 变量：
@@ -77,7 +98,7 @@
 - 在 Chrome 里按 1280 和 390 px 两种宽度检查过，**还没在 Firefox 和 Safari 里检查**。用到的 `:is()`、`:where()`、`isolation`、`clip-path`，现在的主流浏览器都支持。
 - 请给 `<html>` 写上 `lang`，中文和日文才会显示各自的字形。
 
-`node tests/check.mjs` 会用本机的 Chrome 检查五套主题的对比度、横向溢出和文字截断，并保存截图，不需要装别的东西。
+`node tests/check.mjs` 会用本机的 Chrome 检查两个页面、五套主题的对比度、横向溢出和文字截断，并保存截图，不需要装别的东西。
 
 ## 来源
 
