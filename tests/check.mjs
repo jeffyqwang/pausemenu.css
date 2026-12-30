@@ -48,7 +48,7 @@ function measure() {
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
     const el = walker.currentNode.parentElement, text = walker.currentNode.textContent.trim();
-    if (!text || el.closest('script, option, svg')) continue;
+    if (!text || el.closest('script, option')) continue;
     count++;
     const s = getComputedStyle(el), a = lum(over(parse(s.color), back(el))), b = lum(back(el));
     const ratio = (Math.max(a, b) + .05) / (Math.min(a, b) + .05), size = parseFloat(s.fontSize);

@@ -68,7 +68,7 @@ For guides, documentation and explainers. [`guide.html`](guide.html) is a comple
 | Class | What it is |
 |---|---|
 | `pm-toc` | Contents bar that stays at the top |
-| `pm-legend` | Numbered key for a picture |
+| `pm-legend` | Numbered key: a short list of parts, on its own or next to a photo or screenshot |
 | `pm-steps` | Timeline: a row on wide screens, a column on narrow ones |
 | `pm-flow`, `pm-step`, `pm-fork` | Flow chart with branches. Arrows keep pointing at the right box on a phone |
 | `pm-bars` | Bars to compare numbers. Set `--pm-value` from 0 to 100 |
@@ -78,7 +78,7 @@ For guides, documentation and explainers. [`guide.html`](guide.html) is a comple
 | `pm-stats`, `pm-choices` | Big live numbers, and cards to pick from, for calculators |
 | `pm-grid` | Equal columns |
 
-The stylesheet has no JavaScript. The calculator and the "how much do you know" switch are a few lines in `guide.html`. For drawings that change with the theme, use the tokens inside an inline SVG: `fill="var(--pm-block)"`.
+The stylesheet has no JavaScript. The calculator and the "how much do you know" switch are a few lines in `guide.html`.
 
 ## Make it yours
 

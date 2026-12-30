@@ -167,7 +167,7 @@ html:has(> body.pm) { overflow-x: hidden; }
 .pm-toc a { padding: .2rem 0; text-decoration: none; }
 .pm-toc ~ [id], .pm-toc ~ * [id] { scroll-margin-top: 5rem; }
 
-/* Numbered key for a picture: <figure><svg/></figure><ol class="pm-legend"><li> */
+/* Numbered key: a short list of parts, on its own or next to a photo or screenshot */
 .pm :where(figure > svg, figure > img) { display: block; width: 100%; height: auto; }
 .pm :where(figcaption) { margin-top: .6rem; color: var(--pm-muted); font-size: .9rem; }
 .pm-legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .9rem 1.75rem; margin: 0; padding: 0; list-style: none; counter-reset: pm-key; }
